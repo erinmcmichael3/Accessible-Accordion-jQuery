@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Normalize CSS -->
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" rel="stylesheet">
+
+    <!-- Load jQuery Accordian CSS -->
+    <link rel="stylesheet" href="dist/css/a11yAccordion.min.css"/>
+
+    <!-- My Styles -->
+     <link href="styles.css" rel="stylesheet"/>
+
+     <!-- Load jQuery library -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <!-- Load jQuery Accordion plugin -->
+    <script src="dist/js/a11yAccordion.js"></script> 
+
+    <title>jQuery Accordian Plugin</title>
+</head>
+
+<body class="container">
+
+    <header>
+        <h1>Trailhead Adventures FAQs</h1>
+    </header>
+    
+
+    <ul id="accordion" class="a11yAccordion a11yAccordion-light">
+
+        <li class="a11yAccordionItem" id="a11yAccordion-row-0">
+
+            <div class="a11yAccordionItemHeader a11yAccordion-header">
+                <span class="a11yAccordionItemHeaderText">How do I book a hiking trip?</span>
+                <!-- <a href="#" class="a11yAccordionItemHeaderLink">
+                </a> -->
+            </div>
+
+            <div class="a11yAccordionHideArea a11yAccordion-area" style="display: none;">
+                <p>You can visit our reservation page and click on "Book with us". Easily fill out the form and send us your deposit.</p>
+            </div>
+
+        </li>
+
+        <li class="a11yAccordionItem" id="a11yAccordion-row-1">
+
+            <div class="a11yAccordionItemHeader a11yAccordion-header">
+                <span class="a11yAccordionItemHeaderText">What is your cancellation policy?</span>
+                <!-- <a href="#" class="a11yAccordionItemHeaderLink">
+                </a> -->
+            </div>
+
+            <div class="a11yAccordionHideArea a11yAccordion-area" style="display: none;">
+                <p>Cancellations made 3 days before the departure date receive a full refund minus the initial deposit. If you cancel within 3 days, you are eligible for a 50% deposit. Cancellation due to severe weather results in a full refund.</p>
+            </div>
+
+        </li>
+
+        <li class="a11yAccordionItem" id="a11yAccordion-row-2">
+
+            <div class="a11yAccordionItemHeader a11yAccordion-header">
+                <span class="a11yAccordionItemHeaderText">Are transportation and lodging included?</span>
+                <!-- <a href="#" class="a11yAccordionItemHeaderLink">
+                </a> -->
+            </div>
+
+            <div class="a11yAccordionHideArea a11yAccordion-area" style="display: none;">
+                <p>Transportation and lodging vary depending on the hiking package you choose. Many of our multi-day trips include shared transportation between trail locations and accommodations such as cabins, lodges, or campsites. Day hikes typically do not include lodging, but optional transportation may be available for select destinations.</p>
+            </div>
+
+        </li>
+
+        <li class="a11yAccordionItem" id="a11yAccordion-row-3">
+
+            <div class="a11yAccordionItemHeader a11yAccordion-header">
+                <span class="a11yAccordionItemHeaderText">Will there be shower/bathroom access?</span>
+                <!-- <a href="#" class="a11yAccordionItemHeaderLink">
+                </a> -->
+            </div>
+
+            <div class="a11yAccordionHideArea a11yAccordion-area" style="display: none;">
+                <p>Access to showers and bathrooms depends on the location and type of hiking trip. Most lodge-based and glamping trips include regular bathroom facilities and hot showers. Backcountry and remote camping adventures may only offer basic restroom options.</p>
+            </div>
+
+        </li>
+
+        <li class="a11yAccordionItem" id="a11yAccordion-row-4">
+
+            <div class="a11yAccordionItemHeader a11yAccordion-header">
+                <span class="a11yAccordionItemHeaderText">What kind of hiking trips do you offer?</span>
+                <!-- <a href="#" class="a11yAccordionItemHeaderLink">
+                </a> -->
+            </div>
+
+            <div class="a11yAccordionHideArea a11yAccordion-area" style="display: none;">
+                <p>We offer hiking adventures across a variety of destinations, including mountain trails, coastal routes, forests, deserts, and national parks. Our hiking trips range from beginner-friendly nature walks to challenging backcountry treks. Each trip is rated by difficulty level based on distance, elevation gain, terrain, and daily hiking time so you can choose an experience that matches your fitness level and comfort.</p>
+            </div>
+
+        </li>
+
+        <li class="a11yAccordionNoResultsItem" id="a11yAccordion-noResultsItem" style="display:none;">
+            <div class="a11yAccordionItemHeader a11yAccordion-header">No Results Found</div>
+        </li>
+  
+</ul>
+ 
+
+    <!-- my script -->
+    <script>
+
+        //initialize plugin
+        const myAccordion = new A11yAccordion({
+
+            parentSelector: '#accordion',
+            showSearch: true, // enable/disable live search
+            searchActionType: 'collapse', // collapse: collapse accordion panels
+            overallSearch: true, // allow search for content in the collapsed panels
+            showOne: true, //show only one accordion panel at a time
+            speed: 300, //expand & contract animation speed
+            hideEffectStyle:'linear',
+
+            labels: {
+                showHeaderLabelText: 'Expand',
+                hideHeaderLabelText: 'Collapse',
+                searchPlaceholder: 'Search FAQs',
+                noResultsText: 'No Results Found',
+                titleText: 'Search the FAQ accordion',
+                resultsMessage: 'Results found: ',
+                leaveBlankMessage: ' Clear search to reset.'
+            },
+
+            //callback functions
+            onAreaShow: function(area){
+
+                const panel = $(area);
+                const header = panel.prev('.a11yAccordionItemHeader');
+
+                header.attr('aria-expanded', 'true');
+
+                panel
+                    .attr('aria-hidden', 'false')
+                    .show();
+
+                // Move focus into content so screen readers read it
+                panel.attr('tabindex', '-1');
+                panel.focus();
+
+            },
+
+            onAreaHide: function(area){
+
+                const panel = $(area);
+                const header = panel.prev('.a11yAccordionItemHeader');
+
+                header.attr('aria-expanded', 'false');
+
+                panel.attr('aria-hidden', 'true');
+
+            }
+
+        });
+
+        //add keyboard accessiblility for headers and content
+        $('.a11yAccordionItem').each(function(index){
+
+            const header = $(this).find('.a11yAccordionItemHeader');
+            const panel = $(this).find('.a11yAccordionHideArea');
+
+            // Create unique IDs
+            const headerID = 'accordion-header-' + index;
+            const panelID = 'accordion-panel-' + index;
+
+            // HEADER ACCESSIBILITY
+            header.attr({
+                id: headerID,
+                role: 'button',
+                tabindex: '0',
+                'aria-expanded': 'false',
+                'aria-controls': panelID
+            });
+
+            // PANEL ACCESSIBILITY
+            panel.attr({
+                id: panelID,
+                role: 'region',
+                'aria-live': 'polite'
+            });
+
+            // IMPORTANT:
+            // Remove aria-labelledby so the heading is NOT read twice
+            panel.removeAttr('aria-labelledby');
+
+        });
+
+    </script>
+
+    
+</body>
+
+</html>

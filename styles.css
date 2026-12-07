@@ -1,0 +1,114 @@
+/********** CSS resets **********/
+
+h1, h2, h3, p, ul, ol {
+	margin: 0;
+	padding: 0;
+}
+
+nav ul, nav ol { list-style-type: none; }
+
+img { max-width:100%; }
+
+a { text-decoration:none;}
+
+* { box-sizing: border-box; }
+
+/********* End CSS RESET **********/
+
+/********* Body Styles**********/
+
+body {
+    display: block;
+    background-image: url("images/hiking-bg-3.jpg");
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-attachment: fixed;
+    background-position: center center;
+    min-height: 100vh;
+}
+
+.container {
+    margin: 75px auto;
+    max-width: 700px;
+    font-family: 'Roboto Condensed';
+}
+
+/********* Header Styles**********/
+
+h1 {
+    font-family: 'Rockwell', serif;
+    font-size: 50px;
+    letter-spacing: 2px;
+    color: rgb(37, 52, 93);
+    text-shadow: 
+    -1px 1px 0 #ffffff,  
+     1px 1px 0 #ffffff,
+    -1px 1px 0 #ffffff,
+     1px 1px 0 #ffffff;
+    padding: 0 0 50px 0;
+    text-align: center;
+}
+ 
+/********* Accordion styles**********/
+
+.a11yAccordionItemHeaderText {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: bold;
+    font-size: 18px;
+    color: rgb(37, 52, 93);
+}
+
+.a11yAccordion-light .a11yAccordion-area {
+    font-family: 'Roboto Condensed', sans-serif;
+    color: rgb(37, 52, 93);
+}
+
+.a11yAccordionItemHeader:focus {
+    outline: 3px solid #005fcc;
+    outline-offset: 3px;
+}
+
+.a11yAccordionHideArea:focus {
+    outline: none;
+}
+
+/********* Accordion Show/Hide Styles**********/
+
+.a11yAccordionItemHeaderLinkShowLabel, .a11yAccordionItemHeaderLinkHideLabel {
+    color: rgb(37, 52, 93);
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+.a11yAccordion-triangle {
+    color: rgb(37, 52, 93);
+}
+
+/********* Serarch styles **********/
+
+.a11yAccordionSearchDiv {
+    padding-bottom: 20px;
+}
+
+.a11yAccordionSearch {
+    padding-bottom: 5px;
+}
+
+input {
+    font-size: 120%;
+}
+
+/**************** Media Queries ****************/
+
+@media only screen and (min-width: 300px) {
+	
+    body{ 
+        background-size: cover;
+        max-width: 100vw 100vh;
+    }
+	
+}
+
+
+
+
+
